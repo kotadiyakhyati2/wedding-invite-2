@@ -1107,3 +1107,8 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: 
 .js-ready .reveal { will-change: opacity, transform; }
 .js-ready .reveal.is-visible { will-change: auto; }
 .lt-name { text-wrap: balance; }
+
+/* door: first-person welcome, no names */
+.hero-text .names { margin: calc(var(--dw, 170px) * .09) 0 calc(var(--dw, 170px) * .09); }
+.hero-text .names .n { font-size: calc(var(--dw, 170px) * .24); line-height: 1.15; }
+.hero-text .names .n { font-size: calc(var(--dw, 170px) * .165); white-space: nowrap; }

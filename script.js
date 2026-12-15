@@ -332,13 +332,11 @@
     /* scene */
     buildArch();
     setText("scene-welcome", "With the blessings of our families");
-    setText("invite-line", "invite you to celebrate their wedding");
+    setText("invite-line", "to celebrate our wedding");
     setText("hk-mono", initial(groom()) + initial(bride()));
     var hkr = (groom() + " & " + bride() + "  ✦  ").toUpperCase(); setText("hk-ring", hkr + hkr);
     var sn = $("scene-names"); clear(sn);
-    sn.appendChild(el("span", "n", groom()));
-    sn.appendChild(el("span", "amp", "&"));
-    sn.appendChild(el("span", "n", bride()));
+    sn.appendChild(el("span", "n", "we invite you"));
     sn.setAttribute("aria-label", names());
     setText("scene-date", range);
     setText("wed-names", names());
@@ -392,10 +390,6 @@
     /* story */
     var st = cfg.story, items = st && st.items ? st.items.filter(function (x) { return x && (tx(x.title) || tx(x.text)); }) : [];
     show("story", items.length > 0);
-    var sd = $("story-dear"); clear(sd);
-    sd.appendChild(el("span", "script", "Dear friends and family"));
-    var p0 = L.paragraphs && L.paragraphs[0] ? tx(L.paragraphs[0]) : "";
-    if (p0) sd.appendChild(el("p", "", p0));
     if (items.length) {
       var sl = $("story-list"); clear(sl);
       items.forEach(function (x) {
