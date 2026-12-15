@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="night">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Wedding invitation</title>
+  <meta name="description" content="Wedding invitation">
+  <meta name="theme-color" content="#2a1650">
+  <link rel="preload" href="assets/fonts/cormorant-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <a class="skip-link" href="#date">Skip to invitation</a>
+
+  <main id="main">
+
+    <!-- ============ Opening scene: a night-blue arch that lights up ============ -->
+    <header class="scene" id="scene">
+      <p class="scene-top" id="scene-top"></p>
+      <div class="stage" aria-hidden="true">
+        <img class="stage-img" src="assets/hero-door.jpg" alt="" width="736" height="1104" decoding="async">
+        <i class="dg" data-x="0.249" data-y="0.536" data-s="0.05"></i><i class="dg" data-x="0.751" data-y="0.536" data-s="0.05"></i><i class="dg" data-x="0.236" data-y="0.686" data-s="0.05"></i><i class="dg" data-x="0.765" data-y="0.686" data-s="0.05"></i><i class="dg" data-x="0.31" data-y="0.774" data-s="0.05"></i><i class="dg" data-x="0.168" data-y="0.831" data-s="0.05"></i><i class="dg" data-x="0.83" data-y="0.831" data-s="0.05"></i><i class="dg" data-x="0.109" data-y="0.376" data-s="0.04"></i><i class="dg" data-x="0.886" data-y="0.376" data-s="0.04"></i><i class="dg" data-x="0.109" data-y="0.444" data-s="0.04"></i><i class="dg" data-x="0.886" data-y="0.444" data-s="0.04"></i><i class="dg" data-x="0.095" data-y="0.937" data-s="0.09"></i><i class="dg" data-x="0.904" data-y="0.951" data-s="0.09"></i><i class="dg" data-x="0.5" data-y="0.9" data-s="0.1"></i>
+        <div class="doorway"></div>
+        <div class="door-leaf dl-l"></div><div class="door-leaf dl-r"></div>
+        <div class="diya">
+          <i class="glow"></i>
+          <svg viewBox="0 0 60 64" focusable="false">
+            <path class="flame" d="M30 4 C37 15 40 22 30 34 C20 22 23 15 30 4Z"/>
+            <path class="flame-in" d="M30 16 C34 22 34 27 30 32 C26 27 26 22 30 16Z"/>
+            <path class="bowl" d="M6 38 Q30 62 54 38 Q30 44 6 38Z"/>
+            <path class="bowl-top" d="M6 38 Q30 44 54 38 Q30 33 6 38Z"/>
+          </svg>
+        </div>
+      </div>
+      <div class="hero-text">
+        <div class="hk" aria-hidden="true"><svg viewBox="0 0 240 150" focusable="false"><text class="hl" x="30" y="112">H</text><text class="hl" x="104" y="112">K</text><path class="sw" d="M6 86 C34 70 78 64 128 74 C150 79 170 72 190 58"/><path class="sw" d="M168 128 C190 136 212 126 226 108"/></svg></div>
+        <p class="welcome" id="scene-welcome"></p>
+        <h1 class="names" id="scene-names"></h1>
+        <p class="invite-line" id="invite-line"></p>
+        <p class="when" id="scene-date"></p>
+        <p class="where" id="scene-city"></p>
+      </div>
+      <p class="tap-hint" id="tap-hint" aria-hidden="true"></p>
+      <a class="scene-cue" href="#date" aria-label="Scroll down"><span id="scene-cue-text"></span><i aria-hidden="true"></i></a>
+    </header>
+
+    <!-- ============ The date (scratch to reveal) ============ -->
+    <section class="sec" id="date" aria-labelledby="date-title">
+      <div class="container">
+        <h2 class="title reveal" id="date-title">The Date</h2>
+        <p class="orn reveal" aria-hidden="true"></p>
+        <p class="scratch-hint reveal" id="scratch-hint"></p>
+
+        <div class="scratch-row reveal" id="scratch-row"></div>
+
+        <div class="date-after" id="date-after" hidden>
+          <ul class="date-lines" id="date-lines"></ul>
+          <button class="cal-link" type="button" id="ics-btn"></button>
+        </div>
+        <p class="tz-note" id="tz-note" hidden></p>
+
+        <div class="calendars" id="calendars" hidden></div>
+
+        
+      </div>
+    </section>
+
+    <!-- ============ The blessing (personal letter in an ornate frame) ============ -->
+    <section class="sec" id="letter" aria-labelledby="letter-greeting">
+      <div class="container">
+        <article class="frame reveal">
+          <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+          <div class="crown" aria-hidden="true">
+            <svg viewBox="0 0 200 120" focusable="false"><path class="c1" d="M10 118 V70 Q10 40 40 28 Q70 16 100 4 Q130 16 160 28 Q190 40 190 70 V118"/><path class="c2" d="M24 118 V72 Q24 48 48 38 Q76 28 100 16 Q124 28 152 38 Q176 48 176 72 V118"/><circle class="c3" cx="100" cy="70" r="30"/><circle class="c3 s" cx="100" cy="70" r="25"/></svg>
+            <span class="mono" id="crown-mono"></span>
+          </div>
+          <p class="dear" id="letter-greeting"></p>
+          <p class="ganesh" id="ganesh"></p>
+          <p class="orn" aria-hidden="true"></p>
+          <div id="letter-body"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ Our story ============ -->
+    <section class="sec" id="story" aria-labelledby="story-title" hidden>
+      <div class="container">
+        <h2 class="title reveal" id="story-title">Our Story</h2>
+        <p class="orn reveal" aria-hidden="true"></p>
+        <p class="dear-all reveal" id="story-dear"></p>
+        <ol class="story" id="story-list"></ol>
+      </div>
+    </section>
+
+    <!-- ============ Us, so far ============ -->
+    <section class="sec" id="gallery" aria-labelledby="gallery-title" hidden>
+      <div class="container wide">
+        <h2 class="title reveal" id="gallery-title">Us, so far</h2>
+        <p class="orn reveal" aria-hidden="true"></p>
+        <div class="gallery" id="gallery-grid"></div>
+        <p class="swipe" id="swipe-note">Swipe to see more</p>
+      </div>
+    </section>
+
+    <!-- ============ Events ============ -->
+    <section class="sec" id="schedule" aria-labelledby="schedule-title">
+      <div class="container">
+        <h2 class="title reveal" id="schedule-title">The Celebrations</h2>
+        <p class="orn reveal" aria-hidden="true"></p>
+        <div class="timeline" id="timeline"></div>
+      </div>
+    </section>
+
+    <!-- ============ Countdown ============ -->
+    <section class="sec" id="countdown-sec" aria-labelledby="cd-title">
+      <div class="container">
+        <h2 class="title reveal" id="cd-title">The celebration begins</h2>
+        <p class="orn reveal" aria-hidden="true"></p>
+        <div class="countdown reveal" id="countdown" role="timer" aria-live="off"></div>
+        <p class="cd-note reveal" id="cd-note"></p>
+        <p class="countdown-msg" id="countdown-msg" role="status" hidden></p>
+      </div>
+    </section>
+
+    <!-- ============ Venue ============ -->
+    <section class="sec" id="venue" aria-labelledby="venue-title">
+      <div class="container">
+        <h2 class="title reveal" id="venue-title">Location</h2>
+        <p class="orn reveal" aria-hidden="true"></p>
+        <article class="venue-card reveal">
+          <p class="venue-city" id="venue-city"></p>
+          <h3 id="venue-name"></h3>
+          <p id="venue-address"></p>
+          <a class="map-art" id="venue-map-art" target="_blank" rel="noopener noreferrer" aria-label="Open the map">
+            <svg viewBox="0 0 320 200" aria-hidden="true" focusable="false">
+              <rect width="320" height="200" fill="#b9a3e3"/>
+              <path d="M0 150 L120 120 L200 140 L320 90 V200 H0Z" fill="#9c83cf"/>
+              <path d="M200 0 L240 80 L320 70 V0Z" fill="#a78fd8"/>
+              <rect x="20" y="20" width="70" height="46" rx="6" fill="#a78fd8"/><rect x="104" y="30" width="60" height="36" rx="6" fill="#a78fd8"/>
+              <g stroke="#e6dcfa" stroke-width="4" fill="none" stroke-linecap="round"><path d="M-10 100 C80 90 120 130 330 70"/><path d="M110 -10 C130 60 90 120 120 210"/><path d="M210 -10 C220 40 260 80 250 210"/><path d="M0 175 L320 130" stroke-width="2.5"/></g>
+              <g transform="translate(160 92)"><path d="M0 40 C-22 12 -20 -22 0 -26 C20 -22 22 12 0 40Z" fill="#e9c98b" stroke="#b8894a" stroke-width="2"/><circle cx="0" cy="-8" r="8" fill="#2a1650"/></g>
+            </svg>
+          </a>
+          <div id="venue-embed" class="venue-embed" hidden></div>
+          <a class="btn" id="venue-map" target="_blank" rel="noopener noreferrer"></a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ Families ============ -->
+    <section class="sec" id="families" aria-labelledby="families-title">
+      <div class="container">
+        <h2 class="title reveal" id="families-title">Our families</h2>
+        <p class="orn reveal" aria-hidden="true"></p>
+        <div class="family-grid" id="family-grid"></div>
+      </div>
+    </section>
+
+    <!-- ============ Closing ============ -->
+    <footer class="sec closing" id="closing">
+      <div class="container">
+        <p class="orn reveal" aria-hidden="true"></p>
+        <p class="closing-line reveal" id="closing-line"></p>
+        <p class="regards reveal" id="closing-regards"></p>
+        <div class="seal reveal" aria-hidden="true"><svg viewBox="0 0 200 200" focusable="false"><defs><path id="ring" d="M100 100 m-78 0 a78 78 0 1 1 156 0 a78 78 0 1 1 -156 0"/></defs><circle cx="100" cy="100" r="92"/><circle cx="100" cy="100" r="64" class="t"/><text class="rt"><textPath href="#ring" startOffset="0" id="seal-ring"></textPath></text></svg><span id="seal-mono"></span></div>
+        <h2 class="closing-names reveal" id="closing-names"></h2>
+        <p class="closing-date reveal" id="closing-date"></p>
+        <p class="closing-city reveal" id="closing-city"></p>
+        <p class="made reveal">Made with &#9829;</p>
+      </div>
+    </footer>
+  </main>
+
+  <noscript>
+    <p class="noscript-note">This invitation needs JavaScript to display its details. Harkishan &amp; Khyati — 19 &amp; 20 January 2027, Abhilasha Party Plot, Ring Road, Bharthana, Surat.</p>
+  </noscript>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
