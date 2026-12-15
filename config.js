@@ -138,6 +138,7 @@ window.INVITE_CONFIG = {
         label: { en: "The bride's family", gu: "કન્યા પક્ષ" },
         title: { en: "Kotadiya Parivar", gu: "કોટડિયા પરિવાર" },
         names: { en: "Geetaben &\nRameshbhai Kanjibhai Kotadiya", gu: "ગીતાબેન અને\nરમેશભાઈ કાનજીભાઈ કોટડિયા" },
+        extra: { label: { en: "Brother & sister-in-law" }, names: { en: "Nilpa &\nSavan Rameshbhai Kotadiya" } },
       },
     ],
   },

@@ -680,3 +680,51 @@ main { overflow-x: visible; }
 .scene.ready .when { transition-delay: 3.1s; }
 /* front page: no date (it has its own page) */
 .hero-text .when { display: none; }
+
+/* gallery: horizontal swipe only, gold squarish frames */
+.gallery { overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; touch-action: pan-x pan-y; align-items: flex-start; }
+.gallery figure, .gallery figure:nth-child(even) { margin: 0; padding: 7px; border-radius: 20px; background: linear-gradient(135deg, #B8894A 0%, #E9C98B 28%, #FFF1C9 50%, #E9C98B 72%, #B8894A 100%); box-shadow: 0 0 0 1px rgba(255,241,201,.5), 0 14px 34px rgba(8,2,6,.55); }
+.gallery img { aspect-ratio: 3 / 4; border-radius: 14px; }
+.js-ready .gallery figure.reveal { transform: none; opacity: 0; transition: opacity .9s var(--ease); }
+.js-ready .gallery figure.reveal.is-visible { opacity: 1; }
+
+/* story photo: gold squarish frame */
+.chapter img { border: 0; padding: 7px; border-radius: 20px; background: linear-gradient(135deg, #B8894A 0%, #E9C98B 28%, #FFF1C9 50%, #E9C98B 72%, #B8894A 100%); box-shadow: 0 0 0 1px rgba(255,241,201,.5), 0 14px 34px rgba(8,2,6,.55); width: 78%; max-width: 290px; box-sizing: border-box; }
+
+/* faster doorway reveal */
+.door-leaf { transition: filter 1.4s ease, transform 1.8s cubic-bezier(.6,.05,.25,1) .3s; }
+.scene.ready .welcome { transition-delay: 0s; }
+.scene.ready .names .n:first-child { transition-delay: .3s; }
+.scene.ready .names .amp { transition-delay: .5s; }
+.scene.ready .names .n:last-child { transition-delay: .7s; }
+.scene.ready .invite-line { transition-delay: 1s; }
+.welcome, .names .n, .names .amp, .invite-line { transition-duration: 1s; }
+
+/* blessing card crest: no blue circle, all gold */
+.crown svg { stroke: var(--gold); }
+.crown .c3 { display: none; }
+.crown .c1, .crown .c2 { stroke: var(--gold); }
+.crown .mono { color: var(--gold); text-shadow: 0 0 10px rgba(233,201,139,.4); }
+.frame { outline-color: var(--gold); }
+.frame::before { border-color: rgba(233,201,139,.6); }
+
+/* script headings: give the gold gradient room so swashes are never cut */
+.title, .inv-name, .closing-names, .family h3, .chapter .when, .names .n, .dear-all .script, .ev-time, .wed-names { line-height: 1.35; padding: .12em .22em .3em; margin-left: -.22em; margin-right: -.22em; overflow: visible; }
+.title { padding-top: .18em; margin-bottom: -.12em; }
+.names .n { margin: 0; padding-left: .2em; padding-right: .2em; }
+.chapter .when { margin-left: 0; margin-right: 0; padding-left: .05em; padding-right: .3em; }
+.ev-time { margin-left: 0; margin-right: 0; padding-left: .05em; padding-right: .25em; }
+.event.r .ev-time { padding-left: .25em; padding-right: .05em; }
+.dear-all .script { display: block; }
+.ev-time { white-space: nowrap; font-size: 1.7rem; padding-right: .12em; }
+.event.r .ev-time { padding-left: .12em; }
+
+/* royal event frames */
+.ev-icon { background: none; border: 0; box-shadow: none; border-radius: 0; width: 96px; height: 124px; display: block; padding: 0; overflow: visible; }
+.ev-frame { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 6px 14px rgba(0,0,0,.5)) drop-shadow(0 0 10px rgba(233,201,139,.22)); }
+.ev-frame .art { fill: none; stroke: url(#gGold); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.ev-frame .art .g { fill: url(#gGold); stroke: none; }
+.ev-icon { width: 112px; height: 144px; }
+.event { grid-template-columns: 1fr 1fr; }
+
+.family .fam-extra { margin-top: 12px; font-family: var(--serif); font-weight: 600; font-size: .62rem; letter-spacing: .26em; text-transform: uppercase; color: var(--gold); }

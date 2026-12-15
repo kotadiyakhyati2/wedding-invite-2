@@ -237,8 +237,8 @@
     scene.removeAttribute("tabindex");
     scene.removeAttribute("role");
     scene.style.cursor = "default";
-    setTimeout(function () { scene.classList.add("ready"); }, reduceMotion ? 0 : 2200);
-    setTimeout(function () { root.classList.remove("locked"); }, reduceMotion ? 0 : 5200);
+    setTimeout(function () { scene.classList.add("ready"); }, reduceMotion ? 0 : 1300);
+    setTimeout(function () { root.classList.remove("locked"); }, reduceMotion ? 0 : 3600);
   }
 
   function startScene() {
@@ -256,24 +256,38 @@
   }
 
   /* ------------------------------ icons for events ------------------------------ */
-  var ICONS = {
-    kalash: '<path d="M17 20h14M19 20c-5 6-5 15 2 19h6c7-4 7-13 2-19"/><circle cx="24" cy="12" r="4.5"/><path d="M19 15c-3-1-5-3-6-6M29 15c3-1 5-3 6-6M24 6V3"/>',
-    music: '<path d="M19 34V13l17-4v20"/><circle cx="14.5" cy="35" r="4.5"/><circle cx="31.5" cy="30" r="4.5"/>',
-    drum: '<ellipse cx="24" cy="14" rx="14" ry="5"/><path d="M10 14v18c0 3 6 6 14 6s14-3 14-6V14M10 21l7 8 7-8 7 8 7-8"/>',
-    plate: '<circle cx="21" cy="26" r="13"/><circle cx="21" cy="26" r="8"/><path d="M40 8v32M36 8v9c0 3 2 4 4 4s4-1 4-4V8"/>',
-    rings: '<circle cx="17.5" cy="29" r="10"/><circle cx="30.5" cy="29" r="10"/><path d="M24 6l4 4-4 4-4-4z"/>'
+  /* royal illustrated icons: drawn on a 60x60 board, set inside a jharokha arch frame */
+  var ART = {
+    kalash: "<path d=\"M18 28 Q13 44 22 52 H38 Q47 44 42 28Z\"/><path d=\"M20 28 H40 M23 28 Q30 23 37 28\"/><ellipse cx=\"30\" cy=\"18\" rx=\"6\" ry=\"7.5\"/><path d=\"M30 11 Q22 4 15 9 Q22 15 28 13 M30 11 Q38 4 45 9 Q38 15 32 13 M30 10 V4\"/><path d=\"M19 37 Q30 42 41 37 M20 44 Q30 49 40 44\"/><path d=\"M21 52 H39 M18 55 H42\"/><circle class=\"g\" cx=\"30\" cy=\"40\" r=\"2\"/>",
+    music: "<path d=\"M12 22 Q30 15 48 22 Q53 34 48 46 Q30 53 12 46 Q7 34 12 22Z\"/><path d=\"M12 22 Q30 28 48 22 M12 46 Q30 40 48 46\"/><path d=\"M17 25 L25 43 M25 26 L33 43 M33 26 L41 43 M41 26 L47 41 M17 43 L25 27 M25 43 L33 27 M33 43 L41 27\"/><circle cx=\"9\" cy=\"12\" r=\"2.6\" class=\"g\"/><path d=\"M11.6 12 V3 L18 5\"/><circle cx=\"50\" cy=\"9\" r=\"2.2\" class=\"g\"/><path d=\"M52 9 V2 L57 3.5\"/>",
+    drum: "<path d=\"M10 36 Q12 14 31 11 Q50 14 51 36 Q40 29 31 31 Q20 29 10 36Z\"/><path d=\"M14 27 Q31 17 48 27 M13 32 Q31 22 49 32\"/><path d=\"M31 11 Q27 3 34 1 Q35 7 31 11\"/><circle cx=\"31\" cy=\"22\" r=\"3.4\" class=\"g\"/><path d=\"M10 36 Q31 44 51 36\"/><path d=\"M14 38 V54 M20 40 V57 M26 41 V55 M32 41 V58 M38 41 V55 M44 40 V57 M49 38 V54\"/><circle class=\"g\" cx=\"14\" cy=\"55\" r=\"1.4\"/><circle class=\"g\" cx=\"26\" cy=\"56\" r=\"1.4\"/><circle class=\"g\" cx=\"38\" cy=\"56\" r=\"1.4\"/><circle class=\"g\" cx=\"49\" cy=\"55\" r=\"1.4\"/>",
+    plate: "<circle cx=\"30\" cy=\"31\" r=\"25\"/><circle cx=\"30\" cy=\"31\" r=\"21\" stroke-dasharray=\"1.5 3\"/><circle cx=\"30\" cy=\"31\" r=\"5\"/><circle cx=\"30\" cy=\"31\" r=\"1.8\" class=\"g\"/><circle cx=\"30\" cy=\"14.5\" r=\"5.5\"/><circle cx=\"45.6\" cy=\"25.9\" r=\"5.5\"/><circle cx=\"39.7\" cy=\"44.1\" r=\"5.5\"/><circle cx=\"20.3\" cy=\"44.1\" r=\"5.5\"/><circle cx=\"14.4\" cy=\"25.9\" r=\"5.5\"/><circle cx=\"30\" cy=\"14.5\" r=\"1.6\" class=\"g\"/><circle cx=\"45.6\" cy=\"25.9\" r=\"1.6\" class=\"g\"/><circle cx=\"39.7\" cy=\"44.1\" r=\"1.6\" class=\"g\"/><circle cx=\"20.3\" cy=\"44.1\" r=\"1.6\" class=\"g\"/><circle cx=\"14.4\" cy=\"25.9\" r=\"1.6\" class=\"g\"/>",
+    rings: "<path d=\"M8 27 Q30 -2 52 27Z\"/><path d=\"M8 27 q4.4 7 8.8 0 q4.4 7 8.8 0 q4.4 7 8.8 0 q4.4 7 8.8 0 q4.4 7 8.8 0\"/><path d=\"M30 6 V1 M30 -1 m-1.6 0 a1.6 1.6 0 1 0 3.2 0 a1.6 1.6 0 1 0 -3.2 0\"/><path d=\"M13 33 V55 M47 33 V55 M13 40 H47\"/><path d=\"M7 55 H53 M10 58 H50\"/><path class=\"g\" d=\"M30 54 Q22 45 30 35 Q38 45 30 54Z\"/><circle cx=\"21\" cy=\"47\" r=\"3\"/><circle cx=\"39\" cy=\"47\" r=\"3\"/>"
   };
+  var ARCH = "M8 120 V62 Q8 46 20 38 Q15 30 26 26 Q28 15 40 15 Q44 7 50 5 Q56 7 60 15 Q72 15 74 26 Q85 30 80 38 Q92 46 92 62 V120Z";
   function iconFor(title) {
-    var s = String(title).toLowerCase();
-    if (/pujan|puja|ganesh|kalash/.test(s)) return "kalash";
-    if (/sangeet|garba|dandiya|mehndi|mehendi|haldi|music/.test(s)) return "music";
-    if (/prasthan|parsthan|jaan|baraat|procession/.test(s)) return "drum";
-    if (/bhojan|lunch|dinner|meal|feast/.test(s)) return "plate";
+    var t = String(title).toLowerCase();
+    if (/pujan|puja|ganesh|kalash/.test(t)) return "kalash";
+    if (/sangeet|garba|dandiya|mehndi|mehendi|haldi|music/.test(t)) return "music";
+    if (/prasthan|parsthan|jaan|baraat|procession/.test(t)) return "drum";
+    if (/bhojan|lunch|dinner|meal|feast/.test(t)) return "plate";
     return "rings";
   }
+  var goldDefs = false;
   function iconNode(name) {
-    var s = svgEl("svg", { viewBox: "0 0 48 48", "class": "ico", "aria-hidden": "true", focusable: "false" });
-    s.innerHTML = ICONS[name] || ICONS.rings;
+    if (!goldDefs) {
+      goldDefs = true;
+      var d = doc.createElementNS(NS, "svg");
+      d.setAttribute("width", "0"); d.setAttribute("height", "0"); d.setAttribute("aria-hidden", "true"); d.style.position = "absolute";
+      d.innerHTML = "<defs><linearGradient id=\"gGold\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#B8894A\"/><stop offset=\".35\" stop-color=\"#FFF1C9\"/><stop offset=\".65\" stop-color=\"#E9C98B\"/><stop offset=\"1\" stop-color=\"#B8894A\"/></linearGradient><radialGradient id=\"gGlow\" cx=\".5\" cy=\".42\" r=\".7\"><stop offset=\"0\" stop-color=\"#ffb85a\" stop-opacity=\".42\"/><stop offset=\".6\" stop-color=\"#7a1f2e\" stop-opacity=\".35\"/><stop offset=\"1\" stop-color=\"#2a0610\" stop-opacity=\".6\"/></radialGradient></defs>";
+      doc.body.appendChild(d);
+    }
+    var s = svgEl("svg", { viewBox: "0 -8 100 140", "class": "ev-frame", "aria-hidden": "true", focusable: "false" });
+    s.innerHTML = "<path d=\"" + ARCH + "\" fill=\"url(#gGlow)\" stroke=\"url(#gGold)\" stroke-width=\"2.4\"/>" +
+      "<path d=\"" + ARCH + "\" fill=\"none\" stroke=\"url(#gGold)\" stroke-width=\"1\" transform=\"translate(50 120) scale(.88) translate(-50 -120)\"/>" +
+      "<path d=\"M50 -7 l5 7 l-5 7 l-5 -7z\" fill=\"url(#gGold)\"/><circle cx=\"50\" cy=\"12\" r=\"1.6\" fill=\"url(#gGold)\"/>" +
+      "<path d=\"M4 120 H96 M2 124 H98\" stroke=\"url(#gGold)\" stroke-width=\"2\" fill=\"none\"/><g fill=\"url(#gGold)\"><circle cx=\"16\" cy=\"122\" r=\"1.2\"/><circle cx=\"50\" cy=\"122\" r=\"1.2\"/><circle cx=\"84\" cy=\"122\" r=\"1.2\"/></g>" +
+      "<g transform=\"translate(20 44)\" class=\"art\">" + (ART[name] || ART.rings) + "</g>";
     return s;
   }
 
@@ -422,6 +436,7 @@
         card.appendChild(el("h3", "", tx(it.title)));
         card.appendChild(el("div", "line"));
         card.appendChild(el("p", "", tx(it.names)));
+        if (it.extra && tx(it.extra.names)) { card.appendChild(el("small", "fam-extra", tx(it.extra.label))); card.appendChild(el("p", "", tx(it.extra.names))); }
         grid.appendChild(card);
       });
     }
