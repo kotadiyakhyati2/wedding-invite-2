@@ -859,7 +859,8 @@
     size();
     window.addEventListener("resize", size);
     if (reduceMotion) { draw(0, false); return; }
-    function loop(t) { if (!doc.hidden) draw(t, true); requestAnimationFrame(loop); }
+    var lastT = 0;
+    function loop(t) { if (!doc.hidden && t - lastT > 32) { lastT = t; draw(t, true); } requestAnimationFrame(loop); }
     requestAnimationFrame(loop);
   }
 

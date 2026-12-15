@@ -1037,3 +1037,72 @@ main { overflow-x: visible; }
 .pull-tab { display: none; }
 .pull-hint, .scroll.open ~ .pull-hint { margin-top: 30px; }
 .rod.bottom { cursor: grab; }
+
+/* ===================== Responsive: small phones ===================== */
+.lt-sign { font-size: clamp(1.15rem, 6.4vw, 1.55rem); white-space: normal; }
+.lt-name { font-size: clamp(1.8rem, 9vw, 2.3rem); }
+.lt-body { font-size: clamp(.98rem, 4.2vw, 1.08rem); }
+@media (max-width: 400px) {
+  .container { width: calc(100% - 28px); }
+  .title { font-size: clamp(1.9rem, 9.4vw, 2.4rem); }
+  .scroll { width: 100%; }
+  .rod { margin: 0 24px; }
+  .paper { margin: 0 28px; }
+  .paper-in { padding: 22px 14px 26px; }
+  .event { padding: 8px 0 12px; }
+  .ev-icon { width: 84px; height: 108px; }
+  .event .ev-main { padding: 0 10px; }
+  .event.l .ev-main { padding-left: 16px; } .event.r .ev-main { padding-right: 16px; }
+  .ev-time { font-size: 1.45rem; }
+  .ev-title { font-size: 1.08rem; }
+  .ev-hi { font-size: .85rem; }
+  .ev-desc { font-size: .88rem; }
+  .scratch-row { gap: 8px; }
+  .scratch .sv { font-size: clamp(.95rem, 5.2vw, 1.5rem); }
+  .cd-unit b { font-size: clamp(1.6rem, 9.5vw, 2.2rem); }
+  .frame { padding: 48px 16px 38px; }
+  .inv-name { font-size: clamp(1.9rem, 9.5vw, 2.5rem); }
+  .inv-par { font-size: .82rem; }
+  .family h3 { font-size: 1.9rem; }
+  .closing-names { font-size: clamp(2.2rem, 11vw, 3rem); }
+}
+@media (max-width: 340px) {
+  .ev-icon { width: 72px; height: 94px; }
+  .event .ev-main { padding: 0 8px; }
+  .ev-time { font-size: 1.3rem; }
+  .gallery figure, .gallery figure:nth-child(even) { flex-basis: 74%; }
+}
+/* short landscape screens: keep the hero from being squashed */
+@media (max-height: 520px) and (orientation: landscape) {
+  .scene { min-height: 520px; }
+  .scene-top { font-size: .6rem; }
+}
+/* big screens: give the content column a little more room */
+@media (min-width: 1200px) { main { max-width: 520px; } .container { width: min(100% - 48px, 460px); } }
+@media (max-height: 520px) and (orientation: landscape) { .scene { min-height: 0; height: 100svh; } .hero-text .names { font-size: calc(var(--dw, 170px) * .15); } .hero-text .welcome, .invite-line { font-size: calc(var(--dw, 170px) * .08); } }
+@media (max-height: 520px) and (orientation: landscape) { .scene-cue { left: auto; right: 3%; bottom: 2svh; flex-direction: row; gap: 8px; font-size: 1.1rem; } .tap-hint { bottom: 4svh; font-size: 1.2rem; } .tap-hint::before { display: none; } }
+
+
+/* ===================== Smooth scrolling and smooth taps ===================== */
+html { scroll-behavior: smooth; touch-action: manipulation; -webkit-tap-highlight-color: transparent; overscroll-behavior-y: none; }
+button, a, [role="button"], .scene, .scratch, .rod.bottom { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.scratch, .rod.bottom { touch-action: none; }
+/* the burgundy photo backdrop sits on its own fixed layer (a fixed background is slow and jumpy on phones) */
+body { background-attachment: scroll; background-image: radial-gradient(1px 1px at 20% 30%, rgba(255,235,215,.6), transparent 60%), radial-gradient(1px 1px at 70% 60%, rgba(255,220,200,.6), transparent 60%), radial-gradient(1.3px 1.3px at 45% 80%, rgba(255,240,210,.5), transparent 60%); background-size: 97px 113px, 131px 89px, 173px 151px; background-color: #3a0b16; }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: linear-gradient(rgba(34,5,12,.38), rgba(34,5,12,.38)), url("assets/bg-burgundy.webp") center top / cover no-repeat; transform: translateZ(0); will-change: transform; pointer-events: none; }
+/* hero: fade a dark layer instead of filtering the big photo */
+.stage-img, .door-leaf { filter: none !important; }
+.stage::before { content: ""; position: absolute; inset: 0; z-index: 4; background: rgba(8,3,3,.84); opacity: 1; transition: opacity 1.8s ease; pointer-events: none; }
+.scene.lit .stage::before { opacity: 0; }
+.hero-text { z-index: 5; }
+.door-leaf { transition: transform 1.8s cubic-bezier(.6,.05,.25,1) .3s !important; will-change: transform; }
+/* fewer expensive paints while scrolling */
+.scroll { filter: none; }
+.ev-frame { filter: none; }
+.title, .inv-name, .closing-names, .family h3, .chapter .when, .names .n, .dear-all .script, .wed-names, .lt-name { filter: none !important; }
+@media (hover: none), (max-width: 800px) {
+  .title, .inv-name, .closing-names, .family h3, .chapter .when, .names .n, .dear-all .script, .wed-names, .lt-name { animation: none !important; }
+}
+.gallery { scroll-behavior: smooth; -webkit-overflow-scrolling: touch; }
+.js-ready .reveal { will-change: opacity, transform; }
+.js-ready .reveal.is-visible { will-change: auto; }
