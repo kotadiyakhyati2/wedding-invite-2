@@ -116,6 +116,9 @@ window.INVITE_CONFIG = {
   /* ---------- personal links:  index.html?k=KEY  (or  ?to=Any%20Name ) ---------- */
   guests: {
     demo1234: { en: "Guest Name", gu: "મહેમાન" }, // try ?k=demo1234
+    "n68y2nz732": { en: "Jenul & Sanskruti", gu: "Jenul & Sanskruti" },
+    "2ab1g4qetl": { en: "Jemin", gu: "Jemin" },
+    "tz9k0l9t93": { en: "Bhargav & Parita", gu: "Bhargav & Parita" },
   },
 
   /* ---------- the letter that unrolls for each guest ---------- */
