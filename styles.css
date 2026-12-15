@@ -1106,3 +1106,4 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: 
 .gallery { scroll-behavior: smooth; -webkit-overflow-scrolling: touch; }
 .js-ready .reveal { will-change: opacity, transform; }
 .js-ready .reveal.is-visible { will-change: auto; }
+.lt-name { text-wrap: balance; }

@@ -205,6 +205,19 @@
     });
   }
 
+  /* shrink one line of text so it always fits its box (long names stay on one line) */
+  function fitLine(el, maxW, floor) {
+    if (!el || !maxW) return;
+    el.style.fontSize = ""; el.style.whiteSpace = "nowrap";
+    var disp = el.style.display; el.style.display = "inline-block";
+    var w = el.offsetWidth, base = parseFloat(getComputedStyle(el).fontSize);
+    el.style.display = disp;
+    if (w > maxW) {
+      var k = Math.max(floor || 0.5, maxW / w);
+      el.style.fontSize = (base * k).toFixed(2) + "px";
+      if (w * k > maxW + 1) el.style.whiteSpace = "normal";
+    }
+  }
   /* the door photo is drawn like background-size: cover; place the diyas on the same spots */
   function placeHero() {
     var sc = $("scene"), st = sc && sc.querySelector(".stage");
@@ -338,6 +351,7 @@
     var SL = cfg.scrollLetter || {};
     setText("lt-dear", SL.dear || "Dear");
     setText("lt-name", guestName() || tx((cfg.letter || {}).defaultGuest) || "Family & Friends");
+    (function () { var ln = $("lt-name"), L = ln ? ln.textContent.length : 0; if (ln) ln.style.fontSize = L > 14 ? "calc(clamp(1.8rem, 9vw, 2.3rem) * " + Math.max(0.7, 14 / L).toFixed(2) + ")" : ""; })();
     setText("lt-body", SL.body || "");
     setText("lt-with", SL.with || "");
     setText("lt-sign", SL.sign || names());
@@ -491,7 +505,8 @@
     if (scrollReady) return;
     scrollReady = true;
     var open = false, full = 0, dragging = false, startY = 0, startH = 0, moved = 0;
-    function measure() { full = inner.scrollHeight; if (open) paper.style.height = full + "px"; }
+    function fitSign() { var sg = $("lt-sign"); if (sg) fitLine(sg, inner.clientWidth - 40, 0.55); }
+    function measure() { fitSign(); full = inner.scrollHeight; if (open) paper.style.height = full + "px"; }
     function setH(h, anim) { paper.style.transition = anim && !reduceMotion ? "height 1.1s cubic-bezier(.3,.7,.2,1)" : "none"; paper.style.height = Math.max(0, Math.round(h)) + "px"; }
     function show(on) {
       open = on; box.classList.toggle("open", on); pull.setAttribute("aria-expanded", on ? "true" : "false");
@@ -507,6 +522,7 @@
     pull.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); show(!open); } });
     pull.style.touchAction = "none";
     window.addEventListener("resize", measure);
+    fitSign();
     setH(0, false);
   }
 
