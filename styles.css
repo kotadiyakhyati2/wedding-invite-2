@@ -1112,3 +1112,22 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: 
 .hero-text .names { margin: calc(var(--dw, 170px) * .09) 0 calc(var(--dw, 170px) * .09); }
 .hero-text .names .n { font-size: calc(var(--dw, 170px) * .24); line-height: 1.15; }
 .hero-text .names .n { font-size: calc(var(--dw, 170px) * .165); white-space: nowrap; }
+
+/* subtler backdrop: the embossed pattern stays visible but no longer competes with the text */
+body::before { background: radial-gradient(ellipse at 50% 30%, rgba(90,18,36,.12), rgba(30,4,10,.0) 70%), linear-gradient(rgba(34,5,12,.66), rgba(34,5,12,.66)), url("assets/bg-burgundy.webp") center top / cover no-repeat; }
+body::before { background: linear-gradient(rgba(36,6,13,.82), rgba(36,6,13,.82)), url("assets/bg-burgundy.webp") center top / cover no-repeat; }
+
+/* readable small text (the serif font runs small, so the small labels get a little more size) */
+.sl { font-size: .74rem; }
+.family small, .family .fam-extra { font-size: .76rem; }
+.scene-top { font-size: .76rem; }
+.inv-of { font-size: .78rem; }
+.inv-par { font-size: .9rem; }
+.day-label { font-size: .82rem; }
+.ev-hi { font-size: 1rem; }
+.ev-desc { font-size: 1rem; }
+.cd-unit span { font-size: .92rem; }
+.made { font-size: .9rem; }
+@media (max-width: 400px) {
+  .ev-hi { font-size: .95rem; } .ev-desc { font-size: .96rem; line-height: 1.4; } .inv-par { font-size: .86rem; } .ev-title { font-size: 1.15rem; }
+}
