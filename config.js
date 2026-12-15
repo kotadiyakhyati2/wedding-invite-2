@@ -118,6 +118,14 @@ window.INVITE_CONFIG = {
     demo1234: { en: "Guest Name", gu: "મહેમાન" }, // try ?k=demo1234
   },
 
+  /* ---------- the letter that unrolls for each guest ---------- */
+  scrollLetter: {
+    dear: "Dear",
+    body: "It would mean the world to us to have you beside us. Please come and share the joy of our wedding with us.",
+    with: "With love,",
+    sign: "Harkishan & Khyati",
+  },
+
   /* ---------- invitation wording (shown in the arched blessing card) ---------- */
   invitation: {
     intro: "With the blessings of our elders, you are invited to the wedding of",
@@ -191,6 +199,7 @@ window.INVITE_CONFIG = {
     { src: "assets/photos/palace.jpg", alt: { en: "Harkishan and Khyati at the palace", gu: "હરકિશન અને ખ્યાતિ મહેલ પાસે" } },
     { src: "assets/photos/sketch.jpg", alt: { en: "Illustration of Harkishan and Khyati by the lake", gu: "હરકિશન અને ખ્યાતિનું ચિત્ર" } },
     { src: "assets/photos/beach.jpg", alt: { en: "Harkishan and Khyati at the beach", gu: "હરકિશન અને ખ્યાતિ દરિયા કિનારે" } },
+    { src: "assets/photos/window-sit.jpg", pos: "50% 80%", alt: { en: "Harkishan and Khyati seated by the palace window" } },
   ],
 
   // Dress code: text plus named colour swatches

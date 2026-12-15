@@ -46,6 +46,33 @@
       <a class="scene-cue" href="#date" aria-label="Scroll down"><span id="scene-cue-text"></span><i aria-hidden="true"></i></a>
     </header>
 
+    <!-- ============ A letter for the guest (pull to unroll) ============ -->
+    <section class="sec" id="scroll" aria-labelledby="scroll-title">
+      <div class="container">
+        <h2 class="title reveal" id="scroll-title">A letter for you</h2>
+        <p class="orn reveal" aria-hidden="true"></p>
+        <div class="scroll reveal" id="scroll-letter">
+          <svg class="crest" id="crest" viewBox="0 -16 352 100" aria-hidden="true" focusable="false"></svg>
+          <div class="rod top" aria-hidden="true"><i class="kn l"></i><i class="kn r"></i><i class="tas l"></i><i class="tas r"></i></div>
+          <div class="paper" id="paper">
+            <div class="paper-in" id="paper-in">
+              <p class="lt-dear" id="lt-dear"></p>
+              <p class="lt-name" id="lt-name"></p>
+              <p class="orn lt-orn" aria-hidden="true"></p>
+              <p class="lt-body" id="lt-body"></p>
+              <p class="orn lt-orn" aria-hidden="true"></p>
+              <p class="lt-with" id="lt-with"></p>
+              <p class="lt-sign" id="lt-sign"></p>
+            </div>
+          </div>
+          <div class="rod bottom" id="pull" role="button" tabindex="0" aria-expanded="false" aria-controls="paper" aria-label="Pull down to open your letter">
+            <i class="kn l"></i><i class="kn r"></i><span class="pull-tab" aria-hidden="true"><i class="medal"></i><i class="cord"></i><i class="tassel"></i></span>
+          </div>
+        </div>
+        <p class="pull-hint reveal" id="pull-hint">Pull the roll down to open</p>
+      </div>
+    </section>
+
     <!-- ============ The date (scratch to reveal) ============ -->
     <section class="sec" id="date" aria-labelledby="date-title">
       <div class="container">

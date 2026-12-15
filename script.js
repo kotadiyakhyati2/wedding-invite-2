@@ -334,6 +334,16 @@
 
     /* ornaments */
     doc.querySelectorAll(".orn").forEach(function (o) { clear(o); o.appendChild(ornament()); });
+    /* guest letter */
+    var SL = cfg.scrollLetter || {};
+    setText("lt-dear", SL.dear || "Dear");
+    setText("lt-name", guestName() || tx((cfg.letter || {}).defaultGuest) || "Family & Friends");
+    setText("lt-body", SL.body || "");
+    setText("lt-with", SL.with || "");
+    setText("lt-sign", SL.sign || names());
+    buildCrest();
+    doc.querySelectorAll(".lt-orn").forEach(function (o) { clear(o); o.appendChild(ornament()); });
+    setupScroll();
     /* date */
     renderScratch();
     renderDateLines();
@@ -347,7 +357,7 @@
     var gname = guestName() || tx(L.defaultGuest);
     var gnm = guestName();
     setText("letter-greeting", gnm ? "Dear " + gnm + "," : "");
-    show("letter-greeting", !!gnm);
+    show("letter-greeting", false);
     var body = $("letter-body"); clear(body);
     var I = cfg.invitation || {};
     if (I.intro) body.appendChild(el("p", "inv-intro", I.intro));
@@ -396,7 +406,7 @@
         var fig = el("figure", "reveal");
         fig.style.setProperty("--d", (i % 2) * 0.12 + "s");
         var img = doc.createElement("img");
-        img.src = g.src; img.alt = tx(g.alt) || ""; img.loading = "lazy";
+        img.src = g.src; img.alt = tx(g.alt) || ""; img.loading = "lazy"; if (/^[\d.% a-z]+$/.test(g.pos || "")) img.style.objectPosition = g.pos;
         img.addEventListener("error", function () { fig.remove(); });
         fig.appendChild(img); gg.appendChild(fig);
       });
@@ -450,6 +460,54 @@
     setText("closing-date", range);
     setText("closing-city", tx(venue.city));
     setText("closing-regards", tx(C.regards));
+  }
+
+  /* ------------------------------ pull-to-open letter ------------------------------ */
+  function buildCrest() {
+    var sv = $("crest");
+    if (!sv) return;
+    clear(sv);
+    var d = svgEl("defs", {});
+    d.innerHTML = "<linearGradient id=\"gCr\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#B8894A\"/><stop offset=\".35\" stop-color=\"#FFF1C9\"/><stop offset=\".65\" stop-color=\"#E9C98B\"/><stop offset=\"1\" stop-color=\"#8a5f26\"/></linearGradient><linearGradient id=\"gCf\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#E9C98B\" stop-opacity=\".28\"/><stop offset=\"1\" stop-color=\"#7c1b31\" stop-opacity=\".25\"/></linearGradient>";
+    sv.appendChild(d);
+    function lobes(cx, base, rx, ry, pad, n) {
+      var pts = [], i, p = "M" + (cx - rx) + " " + base + " L" + (cx - rx) + " " + (base - 14);
+      for (i = 0; i <= n; i++) { var th = Math.PI - Math.PI * i / n; pts.push([cx + rx * Math.cos(th), base - 14 - ry * Math.sin(th), th]); }
+      for (i = 0; i < n; i++) { var m = (pts[i][2] + pts[i + 1][2]) / 2; p += " Q" + (cx + (rx + pad) * Math.cos(m)).toFixed(1) + " " + (base - 14 - (ry + pad) * Math.sin(m)).toFixed(1) + " " + pts[i + 1][0].toFixed(1) + " " + pts[i + 1][1].toFixed(1); }
+      return p + " L" + (cx + rx) + " " + base;
+    }
+    var cx = 176;
+    sv.appendChild(svgEl("path", { d: lobes(cx, 84, 160, 56, 14, 11) + "Z", fill: "url(#gCf)", stroke: "url(#gCr)", "stroke-width": "2.6", "stroke-linejoin": "round" }));
+    sv.appendChild(svgEl("path", { d: lobes(cx, 84, 142, 46, 11, 9), fill: "none", stroke: "url(#gCr)", "stroke-width": "1.2", opacity: ".8" }));
+    for (var i = 1; i < 11; i++) { var th = Math.PI - Math.PI * i / 11; sv.appendChild(svgEl("circle", { cx: (cx + 160 * Math.cos(th)).toFixed(1), cy: (70 - 56 * Math.sin(th)).toFixed(1), r: "2.1", fill: "url(#gCr)" })); }
+    /* lotus finial */
+    sv.appendChild(svgEl("path", { d: "M176 14 C168 8 166 -2 176 -12 C186 -2 184 8 176 14Z M176 14 C164 12 158 4 160 -2 C168 0 174 6 176 14Z M176 14 C188 12 194 4 192 -2 C184 0 178 6 176 14Z", fill: "url(#gCr)", stroke: "#6f4a1f", "stroke-width": ".6" }));
+    sv.appendChild(svgEl("circle", { cx: "176", cy: "46", r: "6", fill: "#7c1b31", stroke: "url(#gCr)", "stroke-width": "2" }));
+  }
+  var scrollReady = false;
+  function setupScroll() {
+    var box = $("scroll-letter"), paper = $("paper"), inner = $("paper-in"), pull = $("pull"), hint = $("pull-hint");
+    if (!box || !paper || !pull) return;
+    if (scrollReady) return;
+    scrollReady = true;
+    var open = false, full = 0, dragging = false, startY = 0, startH = 0, moved = 0;
+    function measure() { full = inner.scrollHeight; if (open) paper.style.height = full + "px"; }
+    function setH(h, anim) { paper.style.transition = anim && !reduceMotion ? "height 1.1s cubic-bezier(.3,.7,.2,1)" : "none"; paper.style.height = Math.max(0, Math.round(h)) + "px"; }
+    function show(on) {
+      open = on; box.classList.toggle("open", on); pull.setAttribute("aria-expanded", on ? "true" : "false");
+      pull.setAttribute("aria-label", on ? "Roll the letter back up" : "Pull down to open your letter");
+      measure(); setH(on ? full : 0, true);
+      if (hint) hint.textContent = on ? "Tap the bottom roll to roll it back" : "Pull the roll down to open";
+      if (on && !reduceMotion) sparkBurst(box);
+    }
+    pull.addEventListener("pointerdown", function (e) { dragging = true; box.classList.add("pulling"); moved = 0; startY = e.clientY; measure(); startH = paper.getBoundingClientRect().height; try { pull.setPointerCapture(e.pointerId); } catch (x) { /* ignore */ } e.preventDefault(); });
+    pull.addEventListener("pointermove", function (e) { if (!dragging) return; var dy = e.clientY - startY; moved = Math.max(moved, Math.abs(dy)); setH(Math.min(full, Math.max(0, startH + dy)), false); });
+    function end() { if (!dragging) return; dragging = false; box.classList.remove("pulling"); var h = paper.getBoundingClientRect().height; if (moved < 6) { show(!open); } else { show(h > full * 0.3); } }
+    pull.addEventListener("pointerup", end); pull.addEventListener("pointercancel", end);
+    pull.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); show(!open); } });
+    pull.style.touchAction = "none";
+    window.addEventListener("resize", measure);
+    setH(0, false);
   }
 
   /* ------------------------------ scratch cards ------------------------------ */
