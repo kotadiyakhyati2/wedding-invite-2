@@ -47,7 +47,7 @@ window.INVITE_CONFIG = {
       },
     },
     {
-      day: "2027-01-19", time: "19:00", durationMinutes: 240,
+      day: "2027-01-19", time: "20:30", durationMinutes: 240,
       hindi: "संगीत · गरबा",
       title: { en: "Sangeet · Garba", gu: "સંગીત · ગરબા" },
       description: {
