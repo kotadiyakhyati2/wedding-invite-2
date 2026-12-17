@@ -1148,3 +1148,21 @@ html { scrollbar-gutter: stable; }
 .scene.opened .door-leaf { display: none; will-change: auto; }
 .dg { mix-blend-mode: normal; }
 .doorway { transform: translateZ(0); will-change: transform; }
+
+/* ===== real clay diya: unlit before the tap, flame ignites on tap; other lamps stay off until then ===== */
+.stage .diya { z-index: 6; max-width: none; min-width: 0; }
+.diya svg { overflow: visible; }
+.diya .fl { opacity: 0; transform: scale(.12); transform-origin: 70.5px 47px; transition: opacity .5s ease, transform .9s cubic-bezier(.2,.8,.3,1); }
+.scene.lit .diya .fl { opacity: 1; transform: none; animation: flameSway 1.7s ease-in-out .9s infinite alternate; }
+@keyframes flameSway { 0% { transform: scale(1,1) skewX(0); } 30% { transform: scale(.95,1.06) skewX(-2.2deg); } 60% { transform: scale(1.04,.97) skewX(1.6deg); } 100% { transform: scale(.98,1.03) skewX(-1deg); } }
+.diya .ember { opacity: .9; animation: emberGlow 2.2s ease-in-out infinite alternate; }
+.scene.lit .diya .ember { opacity: 0; animation: none; transition: opacity .3s; }
+@keyframes emberGlow { from { opacity: .35; } to { opacity: 1; } }
+.diya .refl { opacity: 0; transition: opacity 1s .4s; }
+.scene.lit .diya .refl { opacity: .7; }
+.diya .glow { width: 380%; top: -205%; opacity: .28; transition: opacity 1.2s ease .3s; }
+.scene.lit .diya .glow { opacity: 1; animation: glowx 3s ease-in-out 2s infinite alternate; }
+/* darker room before the tap, then the lights come up after the flame catches */
+.stage::before { background: rgba(6,2,2,.93); transition: opacity 1.8s ease .5s; }
+.tap-hint::before { display: none; }
+.stage::before { background: rgba(6,2,2,.76); }

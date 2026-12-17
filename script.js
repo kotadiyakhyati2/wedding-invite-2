@@ -243,7 +243,7 @@
     var tx0 = sc.querySelector(".hero-text");
     if (tx0) { tx0.style.left = (dl + dw / 2).toFixed(1) + "px"; tx0.style.top = (dt + dh * 0.5).toFixed(1) + "px"; tx0.style.width = (dw * 0.92).toFixed(1) + "px"; tx0.style.setProperty("--dw", dw.toFixed(1) + "px"); }
     var dy = st.querySelector(".diya");
-    if (dy) { dy.style.left = (ox + 0.5 * iw).toFixed(1) + "px"; dy.style.top = (oy + 0.8 * ih).toFixed(1) + "px"; dy.style.width = Math.min(64, Math.max(34, iw * 0.08)).toFixed(1) + "px"; }
+    if (dy) { dy.style.left = (ox + 0.5 * iw).toFixed(1) + "px"; dy.style.top = (oy + 0.815 * ih).toFixed(1) + "px"; dy.style.width = Math.min(110, Math.max(54, iw * 0.12)).toFixed(1) + "px"; }
   }
 
   function litScene() {
