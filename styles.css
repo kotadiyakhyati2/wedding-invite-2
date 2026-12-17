@@ -1131,3 +1131,20 @@ body::before { background: linear-gradient(rgba(36,6,13,.82), rgba(36,6,13,.82))
 @media (max-width: 400px) {
   .ev-hi { font-size: .95rem; } .ev-desc { font-size: .96rem; line-height: 1.4; } .inv-par { font-size: .86rem; } .ev-title { font-size: 1.15rem; }
 }
+
+/* doorway follows the door shape (clip-path set in script) */
+.doorway { border-radius: 0; }
+
+/* smooth glow: fade in first, pulse afterwards (no sudden pop on tap) */
+@keyframes glowx { from { opacity: 1; scale: 1; } to { opacity: .8; scale: 1.06; } }
+.scene.lit .dg { animation: glowx 2.6s ease-in-out 1.7s infinite alternate; }
+.scene.lit .dg:nth-of-type(2n) { animation-delay: 2.5s; }
+.scene.lit .dg:nth-of-type(3n) { animation-delay: 3.2s; }
+.scene.lit .diya .glow { animation: glowx 3s ease-in-out 2.1s infinite alternate; }
+
+/* no layout jump when the page unlocks (scrollbar space is always reserved) */
+html { scrollbar-gutter: stable; }
+/* opened doors are removed after the swing; glows use plain blending (cheaper, no flicker) */
+.scene.opened .door-leaf { display: none; will-change: auto; }
+.dg { mix-blend-mode: normal; }
+.doorway { transform: translateZ(0); will-change: transform; }

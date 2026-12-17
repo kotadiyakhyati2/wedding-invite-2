@@ -230,12 +230,15 @@
     });
     /* the door in the photo: two leaves cut from the same picture, opening onto a burgundy doorway */
     var dl = ox + 0.341 * iw, dt = oy + 0.441 * ih, dw = 0.318 * iw, dh = 0.34 * ih;
+    /* the opening follows the real door shape: carved corner brackets at the top, and the front pot stays in front */
+    var SHAPE = [[0, .115], [.02, .095], [.07, .07], [.12, .04], [.16, .025], [.19, .005], [.19, 0], [.81, 0], [.81, .005], [.84, .025], [.88, .04], [.93, .07], [.98, .095], [1, .115], [1, .92], [.975, .96], [.966, .98], [.975, 1], [0, 1]];
+    function clipFor(off) { return "polygon(" + SHAPE.map(function (q) { return (q[0] * dw - off).toFixed(1) + "px " + (q[1] * dh).toFixed(1) + "px"; }).join(",") + ")"; }
     var way = st.querySelector(".doorway");
-    if (way) { way.style.cssText = "left:" + dl.toFixed(1) + "px;top:" + dt.toFixed(1) + "px;width:" + dw.toFixed(1) + "px;height:" + dh.toFixed(1) + "px"; }
+    if (way) { way.style.cssText = "left:" + dl.toFixed(1) + "px;top:" + dt.toFixed(1) + "px;width:" + dw.toFixed(1) + "px;height:" + dh.toFixed(1) + "px;clip-path:" + clipFor(0); }
     [["dl-l", 0], ["dl-r", dw / 2]].forEach(function (p) {
       var lf = st.querySelector("." + p[0]);
       if (!lf) return;
-      lf.style.cssText = "left:" + (dl + p[1]).toFixed(1) + "px;top:" + dt.toFixed(1) + "px;width:" + (dw / 2).toFixed(1) + "px;height:" + dh.toFixed(1) + "px;background-size:" + iw.toFixed(1) + "px " + ih.toFixed(1) + "px;background-position:" + (-(dl + p[1] - ox)).toFixed(1) + "px " + (-(dt - oy)).toFixed(1) + "px";
+      lf.style.cssText = "clip-path:" + clipFor(p[1]) + ";left:" + (dl + p[1]).toFixed(1) + "px;top:" + dt.toFixed(1) + "px;width:" + (dw / 2).toFixed(1) + "px;height:" + dh.toFixed(1) + "px;background-size:" + iw.toFixed(1) + "px " + ih.toFixed(1) + "px;background-position:" + (-(dl + p[1] - ox)).toFixed(1) + "px " + (-(dt - oy)).toFixed(1) + "px";
     });
     var tx0 = sc.querySelector(".hero-text");
     if (tx0) { tx0.style.left = (dl + dw / 2).toFixed(1) + "px"; tx0.style.top = (dt + dh * 0.5).toFixed(1) + "px"; tx0.style.width = (dw * 0.92).toFixed(1) + "px"; tx0.style.setProperty("--dw", dw.toFixed(1) + "px"); }
@@ -251,6 +254,8 @@
     scene.removeAttribute("role");
     scene.style.cursor = "default";
     setTimeout(function () { scene.classList.add("ready"); }, reduceMotion ? 0 : 1300);
+    /* once the doors have swung open, drop their heavy 3D layers so nothing re-paints (or jerks) later */
+    setTimeout(function () { scene.classList.add("opened"); }, reduceMotion ? 0 : 2500);
     setTimeout(function () { root.classList.remove("locked"); }, reduceMotion ? 0 : 3600);
   }
 
@@ -258,8 +263,10 @@
     var scene = $("scene");
     if (!scene) return;
     placeHero(); window.addEventListener("resize", placeHero);
+    /* the scrollbar appears/disappears when the page locks/unlocks and changes the scene width: re-place the door every time the scene size changes */
+    if (window.ResizeObserver) { var lastSz = ""; new ResizeObserver(function () { var s = scene.clientWidth + "x" + scene.clientHeight; if (s !== lastSz) { lastSz = s; placeHero(); } }).observe(scene); }
     if (reduceMotion) { litScene(); return; }
-    root.classList.add("locked");
+    root.classList.add("locked"); placeHero();
     scene.setAttribute("tabindex", "0");
     scene.setAttribute("role", "button");
     scene.setAttribute("aria-label", "Tap to light the diya and open the invitation");
